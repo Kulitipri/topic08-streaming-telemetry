@@ -1,0 +1,14 @@
+Model Name: MacBook Pro
+      Model Identifier: Mac17,2
+      Chip: Apple M5
+      Total Number of Cores: 10 (4 Super and 6 Efficiency)
+      Memory: 32 GB
+ProductName:		macOS
+ProductVersion:		27.2.1
+BuildVersion:		26B131
+arm64
+--- disk
+/dev/disk3s5   460Gi   270Gi   165Gi    63%    1.8M  1.7G    0%   /System/Volumes/Data
+--- mem
+System-wide memory free percentage: 51%
+total = 1024.00M  used = 3.06M  free = 1020.94M  (encrypted)

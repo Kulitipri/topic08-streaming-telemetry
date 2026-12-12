@@ -1,0 +1,39 @@
+# host-a (10.10.1.10) --- e1-1 [SR Linux] e1-2 --- host-b (10.10.2.10)
+name: topic08
+
+# Mạng quản lý: gNMIc/Prometheus/Grafana cũng nằm trong mạng này.
+mgmt:
+  network: topic08-mgmt
+  ipv4-subnet: 172.20.8.0/24
+
+topology:
+  nodes:
+    srl:
+      kind: nokia_srlinux
+      type: ixr-d2l
+      image: ghcr.io/nokia/srlinux:25.10.5-111
+      mgmt-ipv4: 172.20.8.11   # cố định để gNMIc luôn tìm thấy router
+      startup-config: configs/srl.cfg
+    host-a:
+      kind: linux
+      image: alpine:3.22
+      mgmt-ipv4: 172.20.8.21
+      exec:
+        - apk add --no-cache -q iperf3 net-snmp-tools
+        # Bằng ip-mtu 1500 của SR Linux. Containerlab mặc định 9500 làm rớt gói lớn.
+        - ip link set eth1 mtu 1500
+        - ip addr add 10.10.1.10/24 dev eth1
+        - ip route add 10.10.2.0/24 via 10.10.1.1 dev eth1
+    host-b:
+      kind: linux
+      image: alpine:3.22
+      mgmt-ipv4: 172.20.8.22
+      exec:
+        - apk add --no-cache -q iperf3
+        - ip link set eth1 mtu 1500
+        - ip addr add 10.10.2.10/24 dev eth1
+        - ip route add 10.10.1.0/24 via 10.10.2.1 dev eth1
+        - iperf3 -s -D
+  links:
+    - endpoints: ["host-a:eth1", "srl:e1-1"]
+    - endpoints: ["host-b:eth1", "srl:e1-2"]

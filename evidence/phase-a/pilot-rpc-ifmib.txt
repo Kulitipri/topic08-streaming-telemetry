@@ -1,0 +1,63 @@
+14:        - ip link set eth1 mtu 1500  # bang ip-mtu 1500 cua SR Linux; mac dinh 9500 lam rot goi
+22:        - ip link set eth1 mtu 1500  # bang ip-mtu 1500 cua SR Linux; mac dinh 9500 lam rot goi
+26:    - endpoints: ["host-a:eth1", "srl:e1-1"]
+27:    - endpoints: ["host-b:eth1", "srl:e1-2"]
+deploy rc=0
+51: eth1@if50: <BROADCAST,MULTICAST,UP,LOWER_UP,M-DOWN> mtu 1500 qdisc noqueue state UP 
+srl=172.20.20.4
+##### gNMI Capabilities
+gNMI version: 0.10.0
+supported models:
+##### gNMI Get
+[
+  {
+    "source": "172.20.20.4:57400",
+    "timestamp": 1797005162876595796,
+    "time": "2026-12-11T16:06:02.876595796Z",
+    "updates": [
+      {
+        "Path": "srl_nokia-interfaces:interface[name=ethernet-1/1]/oper-state",
+        "values": {
+          "srl_nokia-interfaces:interface/oper-state": "up"
+        }
+      }
+    ]
+  }
+]
+##### SNMP ifName
+.1.3.6.1.2.1.31.1.1.1.1.1 = STRING: ethernet-1/1.0
+.1.3.6.1.2.1.31.1.1.1.1.16382 = STRING: ethernet-1/1
+.1.3.6.1.2.1.31.1.1.1.1.32769 = STRING: ethernet-1/2.0
+.1.3.6.1.2.1.31.1.1.1.1.49150 = STRING: ethernet-1/2
+.1.3.6.1.2.1.31.1.1.1.1.81918 = STRING: ethernet-1/3
+.1.3.6.1.2.1.31.1.1.1.1.114686 = STRING: ethernet-1/4
+.1.3.6.1.2.1.31.1.1.1.1.147454 = STRING: ethernet-1/5
+.1.3.6.1.2.1.31.1.1.1.1.180222 = STRING: ethernet-1/6
+.1.3.6.1.2.1.31.1.1.1.1.212990 = STRING: ethernet-1/7
+.1.3.6.1.2.1.31.1.1.1.1.245758 = STRING: ethernet-1/8
+##### STREAM 2s trong luc iperf
+[  5]   0.00-8.01   sec  3.88 MBytes  4.06 Mbits/sec                  receiver
+/srl_nokia-interfaces:interface[name=ethernet-1/1]/statistics/in-octets: 70
+/srl_nokia-interfaces:interface[name=ethernet-1/1]/statistics/in-octets: 70
+/srl_nokia-interfaces:interface[name=ethernet-1/1]/statistics/in-octets: 412263
+/srl_nokia-interfaces:interface[name=ethernet-1/1]/statistics/in-octets: 1508887
+/srl_nokia-interfaces:interface[name=ethernet-1/1]/statistics/in-octets: 2605511
+/srl_nokia-interfaces:interface[name=ethernet-1/1]/statistics/in-octets: 3565127
+/srl_nokia-interfaces:interface[name=ethernet-1/1]/statistics/in-octets: 4251446
+/srl_nokia-interfaces:interface[name=ethernet-1/1]/statistics/in-octets: 4251446
+/srl_nokia-interfaces:interface[name=ethernet-1/1]/statistics/in-octets: 4251446
+received signal 'terminated'. terminating...
+[  5]   0.00-6.00   sec  2.88 MBytes  4.02 Mbits/sec                  receiver
+##### tran toc do TCP khong gioi han
+[  5]   0.00-8.00   sec  68.2 MBytes  71.6 Mbits/sec  504            sender
+[  5]   0.00-9.68   sec  68.2 MBytes  59.1 Mbits/sec                  receiver
+##### doi chieu gNMI vs SNMP sau khi ngung traffic (doc lap 2 lan)
+23:06:49 in-octets gNMI=79711250 SNMP=79711250
+23:06:50 out-octets gNMI=4799116 SNMP=4798938
+23:07:02 in-octets gNMI=79711250 SNMP=79711250
+23:07:03 out-octets gNMI=4799116 SNMP=4798938
+clab-thu-srl 0.00% 0B / 0B
+clab-thu-host-a 0.00% 1.551MiB / 15.66GiB
+clab-thu-srl-netns 0.00% 0B / 0B
+clab-thu-host-b 0.00% 920KiB / 15.66GiB
+Mem:           16039        2348       13198          24         768       13691
