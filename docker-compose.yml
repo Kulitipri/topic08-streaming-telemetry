@@ -1,0 +1,48 @@
+# Chạy sau khi lab Containerlab đã dựng (scripts/start.sh lo đúng thứ tự).
+name: topic08
+
+networks:
+  default:
+    name: topic08-mgmt
+    external: true
+
+services:
+  gnmic:
+    image: ghcr.io/openconfig/gnmic:0.50.0
+    command: ["--config", "/etc/gnmic.yml", "subscribe"]
+    environment:
+      GNMIC_USERNAME: ${SRL_USERNAME:?chay scripts/setup.sh truoc}
+      GNMIC_PASSWORD: ${SRL_PASSWORD:?chay scripts/setup.sh truoc}
+    volumes: ["./configs/gnmic/gnmic.yml:/etc/gnmic.yml:ro"]
+    ports: ["127.0.0.1:9804:9804"]
+    restart: unless-stopped
+
+  prometheus:
+    image: prom/prometheus:v3.17.0
+    volumes:
+      - ./configs/prometheus:/etc/prometheus:ro
+      - prometheus-data:/prometheus
+    ports: ["127.0.0.1:9090:9090"]
+    restart: unless-stopped
+
+  snmp-exporter:
+    image: prom/snmp-exporter:v0.31.0
+    restart: unless-stopped
+
+  grafana:
+    image: grafana/grafana:13.4.0
+    environment:
+      GF_SECURITY_ADMIN_PASSWORD: ${GRAFANA_ADMIN_PASSWORD:?chay scripts/setup.sh truoc}
+      GF_AUTH_ANONYMOUS_ENABLED: "true"      # xem không cần đăng nhập
+      GF_AUTH_ANONYMOUS_ORG_ROLE: Viewer
+      GF_DASHBOARDS_DEFAULT_HOME_DASHBOARD_PATH: /var/lib/grafana/dashboards/topic08.json
+    volumes:
+      - ./grafana/provisioning:/etc/grafana/provisioning:ro
+      - ./grafana/dashboards:/var/lib/grafana/dashboards:ro
+      - grafana-data:/var/lib/grafana
+    ports: ["127.0.0.1:3000:3000"]
+    restart: unless-stopped
+
+volumes:
+  prometheus-data:
+  grafana-data:

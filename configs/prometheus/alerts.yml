@@ -1,0 +1,13 @@
+groups:
+  - name: topic08
+    rules:
+      - alert: CongRouterBiNgat
+        expr: srl_interface_oper_state{job="gnmic"} == 0
+        for: 10s
+        annotations:
+          summary: "Cổng {{ $labels.interface_name }} đang DOWN"
+      - alert: LuuLuongCao
+        expr: rate(srl_interface_statistics_in_octets{job="gnmic"}[30s]) * 8 > 3000000
+        for: 10s
+        annotations:
+          summary: "RX trên {{ $labels.interface_name }} vượt 3 Mbit/s"

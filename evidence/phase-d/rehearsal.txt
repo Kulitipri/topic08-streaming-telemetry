@@ -1,0 +1,38 @@
+/usr/bin/nano
+Visual Studio Code.app
+topic08-grafana-1 Up 5 minutes
+topic08-gnmic-1 Up 5 minutes
+topic08-prometheus-1 Up 5 minutes
+clab-topic08-srl Up 5 minutes
+clab-topic08-host-b Up 5 minutes
+clab-topic08-srl-netns Up 5 minutes
+clab-topic08-host-a Up 5 minutes
+docker.io/prom/snmp-exporter:v0.31.0
+Checking /etc/prometheus/prometheus.yml
+  SUCCESS: 1 rule files found
+ SUCCESS: /etc/prometheus/prometheus.yml is valid prometheus config file syntax
+
+Checking /etc/prometheus/alerts.yml
+  SUCCESS: 2 rules found
+
+--up
+up{instance="gnmic:9804", job="gnmic"} => 1 @[1797006075.577]
+up{instance="172.20.8.11", job="snmp"} => 1 @[1797006075.577]
+scrape_duration_seconds{instance="172.20.8.11", job="snmp"} => 0.318827387 @[1797006075.613]
+--octets
+ifHCInOctets{ifAlias="Phia host-a", ifDescr="ethernet-1/1, \"Phia host-a\"", ifIndex="16382", ifName="ethernet-1/1", instance="172.20.8.11", job="snmp"} => 10557815 @[1797006075.647]
+srl_interface_statistics_in_octets{instance="gnmic:9804", interface_name="ethernet-1/1", job="gnmic", source="srl", subscription_name="port"} => 10557815 @[1797006075.681]
+ifHCInOctets{ifAlias="Phia host-a", ifDescr="ethernet-1/1, \"Phia host-a\"", ifIndex="16382", ifName="ethernet-1/1", instance="172.20.8.11", job="snmp"} => 10557815 @[1797006075.716]
+ifHCInOctets{ifAlias="Phia host-b", ifDescr="ethernet-1/2, \"Phia host-b\"", ifIndex="49150", ifName="ethernet-1/2", instance="172.20.8.11", job="snmp"} => 280698 @[1797006075.716]
+--traffic 45s
+ALERTS{alertname="LuuLuongCao", alertstate="firing", instance="gnmic:9804", interface_name="ethernet-1/1", job="gnmic", source="srl", subscription_name="port"} => 1 @[1797006120.778]
+--increase 30s
+{ifAlias="Phia host-a", ifDescr="ethernet-1/1, \"Phia host-a\"", ifIndex="16382", ifName="ethernet-1/1", instance="172.20.8.11", job="snmp"} => 24835553.33359997 @[1797006120.811]
+{instance="gnmic:9804", interface_name="ethernet-1/1", job="gnmic", source="srl", subscription_name="port"} => 15463635.490839267 @[1797006120.844]
+--sau khi ngung
+
+ifHCInOctets{ifAlias="Phia host-a", ifDescr="ethernet-1/1, \"Phia host-a\"", ifIndex="16382", ifName="ethernet-1/1", instance="172.20.8.11", job="snmp"} => 36741673 @[1797006170.837]
+srl_interface_statistics_in_octets{instance="gnmic:9804", interface_name="ethernet-1/1", job="gnmic", source="srl", subscription_name="port"} => 36741673 @[1797006170.878]
+--ngat cong
+ALERTS{alertname="CongRouterBiNgat", alertstate="firing", instance="gnmic:9804", interface_name="ethernet-1/2", job="gnmic", source="srl", subscription_name="port"} => 1 @[1797006201.259]
+--bat lai
