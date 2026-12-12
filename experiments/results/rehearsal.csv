@@ -1,0 +1,2 @@
+interface,direction,ifIndex,gnmi_start_query_epoch,snmp_start_query_epoch,gnmi_end_query_epoch,snmp_end_query_epoch,gnmi_start_B,gnmi_end_B,snmp_start_B,snmp_end_B,gnmi_delta_B,snmp_delta_B,abs_diff_B,relative_pct
+ethernet-1/1,RX,16382,1797006075.681,1797006075.647,1797006170.878,1797006170.837,10557815,36741673,10557815,36741673,26183858,26183858,0,0
