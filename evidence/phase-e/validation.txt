@@ -1,0 +1,8 @@
+Kiểm trên máy đóng gói, ngày 12/12/2026, ngoài VM:
+docker compose config --quiet: exit 0.
+ruby YAML.load_file: cấu hình Compose, Containerlab, Grafana và Prometheus đọc được.
+bash -n: toàn bộ scripts/*.sh hợp lệ.
+python: dashboard JSON hợp lệ; đối chiếu giá trị và timestamp CSV với raw rehearsal.
+Kiểm hàm tính delta với dữ liệu kiểm thử riêng: tăng, zero-reference, reset, đứt scrape và thiếu biên. Các ca này không phải bằng chứng DUT.
+Video: VP9, 1280x720, 73 giây; nội dung từ ảnh/log 11/12, có phụ đề, không thu âm.
+Ràng buộc runtime: socket điều khiển OrbStack trả Operation not permitted; orb báo timed out waiting for VM to start. Không có lần triển khai mới được xác nhận ngày 12/12.

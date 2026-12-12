@@ -1,0 +1,18 @@
+stop rc=0
+       0
+start rc=0
+start lần 2 rc=0
+bình thường:
+{'ethernet-1/1': '1', 'ethernet-1/2': '1'}
+ngắt cổng 1/2:
+{'ethernet-1/1': '1', 'ethernet-1/2': '0'}
+bật lại:
+{'ethernet-1/1': '1', 'ethernet-1/2': '1'}
+router treo:
+{}
+router sống lại:
+{'ethernet-1/1': '1', 'ethernet-1/2': '1'}
+[  5]   0.00-20.00  sec  9.62 MBytes  4.04 Mbits/sec                  receiver
+{'ethernet-1/1': '3604287.000559925', 'ethernet-1/2': '95647.08950806559'}
+Hướng phải là thuan hoặc nguoc
+sai hướng rc=1
