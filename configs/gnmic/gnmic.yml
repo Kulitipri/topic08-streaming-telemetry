@@ -1,0 +1,48 @@
+# Tài khoản lấy từ biến GNMIC_USERNAME / GNMIC_PASSWORD (xem docker-compose.yml).
+skip-verify: true        # lab: có TLS nhưng không kiểm tra chứng chỉ tự ký
+encoding: json_ietf
+log: true                # xem bằng: docker logs topic08-gnmic-1
+
+targets:
+  srl:
+    address: 172.20.8.11:57400
+
+subscriptions:
+  port:
+    paths:
+      - /interface[name=ethernet-1/1]/statistics
+      - /interface[name=ethernet-1/2]/statistics
+      - /interface[name=ethernet-1/1]/oper-state
+      - /interface[name=ethernet-1/2]/oper-state
+    mode: stream
+    stream-mode: sample
+    sample-interval: 5s
+
+outputs:
+  prom:
+    type: prometheus
+    listen: ":9804"
+    path: /metrics
+    metric-prefix: srl   # ví dụ: srl_interface_statistics_in_octets
+    expiration: 30s      # router im lặng 30 giây thì bỏ số cũ, không giữ số "chết"
+    event-processors: [rut-ten, trang-thai, thanh-so]
+
+processors:
+  # Bỏ tiền tố model Nokia cho tên metric ngắn lại.
+  rut-ten:
+    event-strings:
+      value-names: [".*"]
+      transforms:
+        - replace: {apply-on: name, old: "srl_nokia-[a-z-]+:", new: ""}
+  # Prometheus chỉ lưu số: up -> 1, trạng thái khác -> 0.
+  trang-thai:
+    event-strings:
+      value-names: ["oper-state$"]
+      transforms:
+        - replace: {apply-on: value, old: "^up$", new: "1"}
+        - replace: {apply-on: value, old: "^[a-z].*$", new: "0"}
+  # JSON_IETF gửi bộ đếm 64-bit dạng chuỗi.
+  thanh-so:
+    event-convert:
+      value-names: ["(octets|packets|oper-state)$"]
+      type: int

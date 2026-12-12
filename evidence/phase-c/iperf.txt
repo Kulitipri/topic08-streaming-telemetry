@@ -1,0 +1,2 @@
+[  5]   0.00-45.00  sec  21.5 MBytes  4.01 Mbits/sec                  receiver
+[  5]   0.00-45.00  sec  21.5 MBytes  4.01 Mbits/sec                  receiver
