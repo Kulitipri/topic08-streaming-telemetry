@@ -5,3 +5,4 @@ clab-*/
 *.bak
 __pycache__/
 delivery/*.bundle
+/documents/
