@@ -1,0 +1,15 @@
+[
+  {
+    "source": "172.20.8.11:57400",
+    "timestamp": 1797171051023642557,
+    "time": "2026-12-13T14:10:51.023642557Z",
+    "updates": [
+      {
+        "Path": "srl_nokia-interfaces:interface[name=ethernet-1/1]/statistics/in-octets",
+        "values": {
+          "srl_nokia-interfaces:interface/statistics/in-octets": "40362602"
+        }
+      }
+    ]
+  }
+]

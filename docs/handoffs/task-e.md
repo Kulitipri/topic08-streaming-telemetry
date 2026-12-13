@@ -1,14 +1,14 @@
 # Task E · Đóng gói và bàn giao
-Ngày 12/12/2026 · Codex tổng hợp từ phiên lab của nhóm · Đề xuất PASS WITH LIMITATIONS.
+Cập nhật 13/12/2026 sau lần chạy bản tích hợp trên VM topic08 · Đề xuất PASS WITH LIMITATIONS. Trạng thái cuối do thành viên nghiệm thu quyết định.
 
 ## 1. Mục tiêu
 Có cấu hình, hướng dẫn, gói Git và kiểm tra tái áp dụng.
 
 ## 2. Đã hoàn thành
-README, các script, sổ quyết định, hướng dẫn demo, bằng chứng lần bật lại trước tích hợp tại evidence/phase-e/restart.txt.
+README, script, sổ quyết định, hướng dẫn demo. 13/12: start.sh chạy được sau khi VM khởi động lại (tự dựng lại lab, bật thêm snmp-exporter, promtool kiểm cấu hình, nạp 2 rule), collect.sh và experiment.sh chạy hết trên bản tích hợp.
 
 ## 3. Chưa hoàn thành
-Xác minh tái áp dụng bản có SNMP trên VM, thu log. Chưa thử máy thứ hai.
+Chưa thử trên máy thứ hai. Repo local chưa có commit (lịch sử nằm trong delivery/*.bundle); cần commit các thay đổi 13/12.
 
 ## 4. Môi trường
 MacBook Pro M5, RAM 32 GB; Ubuntu ARM trong VM topic08. Phiên bản và image ghim xem README, Compose và topology.
@@ -20,19 +20,19 @@ Host A/B qua SR Linux ethernet-1/1, ethernet-1/2; quản trị 172.20.8.11. gNMI
 README.md, scripts/, docs/, evidence/, experiments/. Commit liên quan trong gói Git: 59ebf02, cc8d4da, 98beede, b07bfe2. Bản đóng gói cuối: git rev-parse main.
 
 ## 7. Kiểm thử
-T-E1: bản cũ stop/start và start lần hai đều rc=0. Bản tích hợp cần start.sh → collect.sh, lặp lại không xóa dữ liệu.
+T-E1: start.sh exit 0 sau khi VM khởi động lại; evidence/run-20261213T141045Z-FPu8gl và experiments/raw/20261213T140531805176Z và experiments/results/20261213T140531805176Z.csv sinh từ stack vừa dựng lại.
 
 ## 8. Blocker
-12/12: phiên đóng gói bị từ chối truy cập socket OrbStack. Không thể xác nhận lần chạy mới qua VM.
+12/12: phiên đóng gói không vào được socket OrbStack. 13/12 đã chạy được trên VM. Sau khi VM khởi động lại, lab mất dây eth1 nên start.sh không thông A → B; đã sửa start.sh để tự dựng lại lab khi thiếu dây. collect.sh gọi sai đường dẫn gnmic trong container; đã sửa thành /app/gnmic.
 
 ## 9. Thay đổi
 DEC-004: giữ topology; DEC-007 còn chờ nghiệm thu. Môi trường pilot và container thử được ghi riêng trong evidence/README.md.
 
 ## 10. Bàn giao
-Xác minh tái áp dụng bản có SNMP trên VM, thu log. Chưa thử máy thứ hai.
+Sửa 13/12: scripts/start.sh (dựng lại lab khi host mất eth1), scripts/collect.sh (/app/gnmic).
 
 ## 11. Cần quyết định
 Hai thành viên duyệt hồ sơ, tự viết báo cáo và xác nhận nơi nộp.
 
 ## 12. Kết luận
-PASS WITH LIMITATIONS — Xác minh tái áp dụng bản có SNMP trên VM, thu log. Chưa thử máy thứ hai.
+PASS WITH LIMITATIONS — Chưa thử trên máy thứ hai. Repo local chưa có commit (lịch sử nằm trong delivery/*.bundle); cần commit các thay đổi 13/12.

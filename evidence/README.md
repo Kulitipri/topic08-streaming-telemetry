@@ -11,3 +11,6 @@ Ngày và giờ nêu dưới đây dùng giờ Việt Nam. Các tệp ngày 11/1
 | phase-e/restart.txt | Bản trước khi bổ sung SNMP/rule trong Compose; start, stop/start, kiểm tra cổng và mất nguồn telemetry |
 | ../experiments/results/rehearsal.csv | Phép trừ từ giá trị đầu/cuối trong phase-d/rehearsal.txt. Timestamp là thời điểm truy vấn. Chưa đủ bốn cửa sổ có đầy đủ mẫu scrape |
 | run-* | collect.sh sinh trên VM khi chạy mới. Các tệp mang timestamp của lần chạy thực |
+| run-20261213T141045Z-FPu8gl | collect.sh trên bản tích hợp ngày 13/12, 21:10 giờ VN: RPC tại 172.20.8.11, ifName, targets, truy vấn Grafana |
+| phase-c/portdown-20261213T140346Z | Thử CongRouterBiNgat ngày 13/12: tắt rồi bật ethernet-1/2, trạng thái rule mỗi 5 s (giờ UTC trong log) |
+| ../experiments/raw/20261213T140531805176Z | experiment.sh trên bản tích hợp ngày 13/12: bốn cửa sổ, JSON gốc, iperf3, firing và phục hồi; CSV cùng mã ở experiments/results |

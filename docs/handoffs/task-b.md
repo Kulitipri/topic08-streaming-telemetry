@@ -1,14 +1,14 @@
 # Task B · Telemetry pipeline
-Ngày 12/12/2026 · Codex tổng hợp từ phiên lab của nhóm · Đề xuất PASS WITH LIMITATIONS.
+Cập nhật 13/12/2026 sau lần chạy bản tích hợp trên VM topic08 · Đề xuất PASS. Trạng thái cuối do thành viên nghiệm thu quyết định.
 
 ## 1. Mục tiêu
 Chứng minh có mẫu từ router tới Grafana.
 
 ## 2. Đã hoàn thành
-evidence/phase-b/rates.txt và evidence/phase-c/grafana-2314.jpg hiển thị hai cổng có dữ liệu.
+evidence/run-20261213T141045Z-FPu8gl/metrics.txt (mẫu srl_interface_* từ /metrics), targets.json (gnmic, snmp UP), grafana-query.json (truy vấn qua datasource Grafana trả hai cổng). Bằng chứng cũ: evidence/phase-b/rates.txt, phase-c/grafana-2314.jpg.
 
 ## 3. Chưa hoàn thành
-Lưu thêm JSON truy vấn datasource sau lần triển khai mới.
+Không còn.
 
 ## 4. Môi trường
 MacBook Pro M5, RAM 32 GB; Ubuntu ARM trong VM topic08. Phiên bản và image ghim xem README, Compose và topology.
@@ -20,19 +20,19 @@ Host A/B qua SR Linux ethernet-1/1, ethernet-1/2; quản trị 172.20.8.11. gNMI
 configs/gnmic/, configs/prometheus/, grafana/provisioning/. Commit liên quan trong gói Git: cc8d4da. Bản đóng gói cuối: git rev-parse main.
 
 ## 7. Kiểm thử
-T-B: so chuỗi rate từ Prometheus với ảnh Grafana; collect.sh truy vấn datasource proxy và xác minh cả hai cổng.
+T-B: collect.sh chạy hết, bước kiểm trong script đạt: hai target UP, Grafana trả ethernet-1/1 và ethernet-1/2.
 
 ## 8. Blocker
-12/12: phiên đóng gói bị từ chối truy cập socket OrbStack. Không thể xác nhận lần chạy mới qua VM.
+12/12: phiên đóng gói không vào được socket OrbStack. 13/12 đã chạy được trên VM. Sau khi VM khởi động lại, lab mất dây eth1 nên start.sh không thông A → B; đã sửa start.sh để tự dựng lại lab khi thiếu dây. collect.sh gọi sai đường dẫn gnmic trong container; đã sửa thành /app/gnmic.
 
 ## 9. Thay đổi
 DEC-004: giữ topology; DEC-007 còn chờ nghiệm thu. Môi trường pilot và container thử được ghi riêng trong evidence/README.md.
 
 ## 10. Bàn giao
-Lưu thêm JSON truy vấn datasource sau lần triển khai mới.
+Metric gNMI: srl_interface_statistics_{in,out}_octets, srl_interface_oper_state; metric SNMP: ifHCInOctets, ifHCOutOctets theo ifName.
 
 ## 11. Cần quyết định
 Xác nhận phiên bản tích hợp sau collect.sh.
 
 ## 12. Kết luận
-PASS WITH LIMITATIONS — Lưu thêm JSON truy vấn datasource sau lần triển khai mới.
+PASS — Đủ bằng chứng từ bản tích hợp ngày 13/12.
