@@ -21,11 +21,11 @@ docker exec clab-topic08-host-a ip route get 10.10.2.10 > "$out/route.txt"
 docker exec clab-topic08-host-a ping -c 3 10.10.2.10 > "$out/ping.txt"
 # Container gNMIc đã nhận thông tin xác thực qua Compose.
 gnmi() {
-  docker compose exec -T gnmic gnmic --address 172.20.8.11:57400 --skip-verify --encoding json_ietf "$@"
+  docker compose exec -T gnmic /app/gnmic --address 172.20.8.11:57400 --skip-verify --encoding json_ietf "$@"
 }
 gnmi capabilities > "$out/capabilities.txt"
 gnmi get --path '/interface[name=ethernet-1/1]/statistics/in-octets' > "$out/get.json"
-timeout 17 docker compose exec -T gnmic gnmic --address 172.20.8.11:57400 --skip-verify --encoding json_ietf subscribe \
+timeout 17 docker compose exec -T gnmic /app/gnmic --address 172.20.8.11:57400 --skip-verify --encoding json_ietf subscribe \
   --path '/interface[name=ethernet-1/1]/statistics/in-octets' --mode stream \
   --stream-mode sample --sample-interval 5s > "$out/stream.txt" || { rc=$?; [[ $rc == 124 ]] || exit "$rc"; }
 test -s "$out/stream.txt"

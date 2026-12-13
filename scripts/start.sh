@@ -5,6 +5,16 @@ source "$(dirname "$0")/lib.sh"
 
 if [ -z "$(docker ps -q -f name='^clab-topic08-srl$')" ]; then
   containerlab deploy -t "$TOPO"
+else
+  # Docker/VM khởi động lại thì container tự chạy lại nhưng mất dây eth1 và
+  # cấu hình exec của host. Thiếu dây ở host nào thì dựng lại các node của lab.
+  for h in host-a host-b; do
+    if ! docker exec "clab-topic08-$h" ip link show eth1 >/dev/null 2>&1; then
+      echo "clab-topic08-$h mất eth1, dựng lại lab..."
+      containerlab deploy -t "$TOPO" --reconfigure
+      break
+    fi
+  done
 fi
 
 echo "Chờ đường A -> B thông..."
