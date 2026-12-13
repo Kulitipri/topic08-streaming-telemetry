@@ -1,0 +1,69 @@
+{
+  "source": "172.20.8.11:57400",
+  "subscription-name": "default-1797172477",
+  "timestamp": 1797172477729015275,
+  "time": "2026-12-13T14:34:37.729015275Z",
+  "updates": [
+    {
+      "Path": "srl_nokia-interfaces:interface[name=ethernet-1/1]/statistics",
+      "values": {
+        "srl_nokia-interfaces:interface/statistics": {
+          "in-octets": "80735680"
+        }
+      }
+    }
+  ]
+}
+{
+  "sync-response": true
+}
+{
+  "source": "172.20.8.11:57400",
+  "subscription-name": "default-1797172477",
+  "timestamp": 1797172482729748753,
+  "time": "2026-12-13T14:34:42.729748753Z",
+  "updates": [
+    {
+      "Path": "srl_nokia-interfaces:interface[name=ethernet-1/1]/statistics",
+      "values": {
+        "srl_nokia-interfaces:interface/statistics": {
+          "in-octets": "80735680"
+        }
+      }
+    }
+  ]
+}
+{
+  "source": "172.20.8.11:57400",
+  "subscription-name": "default-1797172477",
+  "timestamp": 1797172487732535595,
+  "time": "2026-12-13T14:34:47.732535595Z",
+  "updates": [
+    {
+      "Path": "srl_nokia-interfaces:interface[name=ethernet-1/1]/statistics",
+      "values": {
+        "srl_nokia-interfaces:interface/statistics": {
+          "in-octets": "80735680"
+        }
+      }
+    }
+  ]
+}
+{
+  "source": "172.20.8.11:57400",
+  "subscription-name": "default-1797172477",
+  "timestamp": 1797172492732700534,
+  "time": "2026-12-13T14:34:52.732700534Z",
+  "updates": [
+    {
+      "Path": "srl_nokia-interfaces:interface[name=ethernet-1/1]/statistics",
+      "values": {
+        "srl_nokia-interfaces:interface/statistics": {
+          "in-octets": "80735680"
+        }
+      }
+    }
+  ]
+}
+
+received signal 'terminated'. terminating...

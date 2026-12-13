@@ -9,6 +9,8 @@ networks:
 services:
   gnmic:
     image: ghcr.io/openconfig/gnmic:0.50.0
+    labels:
+      topic08.gnmic-config: ${TOPIC08_GNMIC_DIGEST:-}
     command: ["--config", "/etc/gnmic.yml", "subscribe"]
     environment:
       GNMIC_USERNAME: ${SRL_USERNAME:?chay scripts/setup.sh truoc}
@@ -31,6 +33,8 @@ services:
 
   grafana:
     image: grafana/grafana:13.4.0
+    labels:
+      topic08.provisioning: ${TOPIC08_GRAFANA_DIGEST:-}
     environment:
       GF_SECURITY_ADMIN_PASSWORD: ${GRAFANA_ADMIN_PASSWORD:?chay scripts/setup.sh truoc}
       GF_AUTH_ANONYMOUS_ENABLED: "true"      # xem không cần đăng nhập

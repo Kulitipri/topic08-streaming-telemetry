@@ -1,0 +1,60 @@
+{
+  "activeTargets": [
+    {
+      "discoveredLabels": {
+        "__address__": "gnmic:9804",
+        "__always_scrape_classic_histograms__": "false",
+        "__convert_classic_histograms_to_nhcb__": "false",
+        "__metrics_path__": "/metrics",
+        "__scheme__": "http",
+        "__scrape_interval__": "5s",
+        "__scrape_native_histograms__": "false",
+        "__scrape_timeout__": "5s",
+        "job": "gnmic"
+      },
+      "labels": {
+        "instance": "gnmic:9804",
+        "job": "gnmic"
+      },
+      "scrapePool": "gnmic",
+      "scrapeUrl": "http://gnmic:9804/metrics",
+      "globalUrl": "http://gnmic:9804/metrics",
+      "lastError": "",
+      "lastScrape": "2026-12-13T14:34:53.329831839Z",
+      "lastScrapeDuration": 0.000737747,
+      "health": "up",
+      "scrapeInterval": "5s",
+      "scrapeTimeout": "5s"
+    },
+    {
+      "discoveredLabels": {
+        "__address__": "172.20.8.11",
+        "__always_scrape_classic_histograms__": "false",
+        "__convert_classic_histograms_to_nhcb__": "false",
+        "__metrics_path__": "/snmp",
+        "__param_auth": "public_v2",
+        "__param_module": "if_mib",
+        "__scheme__": "http",
+        "__scrape_interval__": "5s",
+        "__scrape_native_histograms__": "false",
+        "__scrape_timeout__": "5s",
+        "job": "snmp"
+      },
+      "labels": {
+        "instance": "172.20.8.11",
+        "job": "snmp"
+      },
+      "scrapePool": "snmp",
+      "scrapeUrl": "http://snmp-exporter:9116/snmp?auth=public_v2&module=if_mib&target=172.20.8.11",
+      "globalUrl": "http://snmp-exporter:9116/snmp?auth=public_v2&module=if_mib&target=172.20.8.11",
+      "lastError": "",
+      "lastScrape": "2026-12-13T14:34:51.496640829Z",
+      "lastScrapeDuration": 0.419537284,
+      "health": "up",
+      "scrapeInterval": "5s",
+      "scrapeTimeout": "5s"
+    }
+  ],
+  "droppedTargets": [],
+  "droppedTargetCounts": null
+}

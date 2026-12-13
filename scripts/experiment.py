@@ -80,6 +80,78 @@ def require_targets(raw, stage):
         raise RuntimeError("Cần cả hai target gnmic và snmp UP")
 
 
+def wait_for_scrapes(end):
+    # up có timestamp của lần scrape đã ghi vào TSDB. Cần một lần sau biên
+    # ở từng target để các mẫu của lần scrape trước biên đã truy vấn được.
+    deadline = time.monotonic() + 45
+    while time.monotonic() < deadline:
+        series = api("query", query='up{job=~"gnmic|snmp"}[30s]')["result"]
+        latest = [s["values"][-1] for s in series]
+        if ({s["metric"]["job"] for s in series} == {"gnmic", "snmp"}
+                and all(timestamp > end and value == "1" for timestamp, value in latest)):
+            return
+        time.sleep(1)
+    raise RuntimeError("Chưa có scrape thành công của cả hai nguồn sau biên cuối")
+
+
+def measure_phases(raw):
+    windows = {}
+    for phase in ("baseline", "forward", "reverse", "stop"):
+        print(phase, flush=True)
+        start = time.time()
+        if phase in ("forward", "reverse"):
+            command = ["docker", "exec", "clab-topic08-host-a", "iperf3", "-J", "-c",
+                       "10.10.2.10", "-b", "4M", "-t", "75"]
+            if phase == "reverse":
+                command.append("-R")
+            with (raw / (phase + "-iperf.json")).open("x") as log:
+                subprocess.run(command, stdout=log, check=True)
+        else:
+            time.sleep(60)
+        end = time.time()
+        windows[phase] = (start, end)
+        # Giữ biên các pha đã chạy nếu iperf hoặc một scrape sau đó lỗi.
+        save(raw / (phase + ".json"), dict(start=start, end=end, status="awaiting-scrapes"))
+    return windows
+
+
+def snapshot(start, end):
+    window = str(math.ceil(end - start + 15)) + "s"
+    counters = {}
+    for source, metrics in METRICS.items():
+        job, label = ("gnmic", "interface_name") if source == "gnmi" else ("snmp", "ifName")
+        for metric in metrics.values():
+            query = metric + '{job="' + job + '",' + label + '=~"ethernet-1/[12]"}[' + window + ']'
+            counters[metric] = api("query", query=query, time=end)
+    alerts = api("query", query='ALERTS{alertname="LuuLuongCao",alertstate="firing"}['
+                 + str(math.ceil(end-start)) + 's]', time=end)
+    return dict(start=start, end=end, counters=counters, firing=alerts)
+
+
+def tail_rates(phase, data):
+    end = data["end"]
+    rates = {}
+    for row in compare(phase, data["counters"], end - 30, end):
+        if row["status"] not in ("ok", "zero-reference"):
+            raise ValueError(f"{phase} {row['interface']} {row['direction']}: {row['status']}")
+        for source in METRICS:
+            seconds = row[source + "_t1"] - row[source + "_t0"]
+            rates[(row["interface"], row["direction"], source)] = row[source + "_delta_B"] * 8 / seconds
+    return rates
+
+
+def recovery_problems(baseline, stop):
+    before = tail_rates("baseline", baseline)
+    after = tail_rates("stop", stop)
+    # Cho phép traffic điều khiển nền dao động thêm 1 kbit/s trên mỗi chuỗi.
+    problems = []
+    for key, bps in after.items():
+        if bps > before[key] + 1000:
+            port, direction, source = key
+            problems.append(f"{port} {direction} {source}: cuối pha dừng {bps:.0f} bit/s, nền {before[key]:.0f} bit/s")
+    return problems
+
+
 def main():
     stamp = datetime.now(timezone.utc).strftime("%Y%m%dT%H%M%S%fZ")
     raw = ROOT / "experiments/raw" / stamp
@@ -88,35 +160,22 @@ def main():
     print("Dữ liệu gốc:", raw, flush=True)
     require_targets(raw, "start")
     problems = []
+    windows = measure_phases(raw)
+    wait_for_scrapes(windows["stop"][1])
     with out.open("x", newline="") as handle:
         writer = csv.DictWriter(handle, fieldnames=HEADERS)
         writer.writeheader()
-        for phase in ("baseline", "forward", "reverse", "stop"):
-            print(phase, flush=True)
-            start = time.time()
-            if phase in ("forward", "reverse"):
-                command = ["docker", "exec", "clab-topic08-host-a", "iperf3", "-J", "-c",
-                           "10.10.2.10", "-b", "4M", "-t", "75"]
-                if phase == "reverse":
-                    command.append("-R")
-                with (raw / (phase + "-iperf.json")).open("x") as log:
-                    subprocess.run(command, stdout=log, check=True)
-            else:
-                time.sleep(60)
-            end = time.time()
-            # Biên wall-clock giống nhau, chọn scrape thật cuối cùng trước mỗi biên.
-            # Đọc dư 15 s phía trước để truy được mẫu tại thời điểm bắt đầu.
-            window = str(math.ceil(end - start + 15)) + "s"
-            snap = {}
-            for source, metrics in METRICS.items():
-                job = "gnmic" if source == "gnmi" else "snmp"
-                for metric in metrics.values():
-                    label = "interface_name" if source == "gnmi" else "ifName"
-                    query = metric + '{job="' + job + '",' + label + '=~"ethernet-1/[12]"}[' + window + ']'
-                    snap[metric] = api("query", query=query, time=end)
-            alerts = api("query", query='ALERTS{alertname="LuuLuongCao",alertstate="firing"}['
-                         + str(math.ceil(end-start)) + 's]', time=end)
-            save(raw / (phase + ".json"), dict(start=start, end=end, counters=snap, firing=alerts))
+        for phase, (start, end) in windows.items():
+            data = snapshot(start, end)
+            save(raw / (phase + ".json"), data)
+            if phase == "baseline":
+                baseline = data
+            if phase == "stop":
+                try:
+                    problems.extend(recovery_problems(baseline, data))
+                except ValueError as error:
+                    problems.append(f"Chưa so được tốc độ phục hồi: {error}")
+            snap, alerts = data["counters"], data["firing"]
             rows = list(compare(phase, snap, start, end))
             writer.writerows(rows)
             handle.flush()

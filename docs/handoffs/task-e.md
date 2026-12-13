@@ -8,7 +8,7 @@ Có cấu hình, hướng dẫn, gói Git và kiểm tra tái áp dụng.
 README, script, sổ quyết định, hướng dẫn demo. 13/12: start.sh chạy được sau khi VM khởi động lại (tự dựng lại lab, bật thêm snmp-exporter, promtool kiểm cấu hình, nạp 2 rule), collect.sh và experiment.sh chạy hết trên bản tích hợp.
 
 ## 3. Chưa hoàn thành
-Chưa thử trên máy thứ hai. Repo local chưa có commit (lịch sử nằm trong delivery/*.bundle); cần commit các thay đổi 13/12.
+Chưa thử trên máy thứ hai. Bản Git đã push ngày 13/12 kết thúc ở `1cd5e1a`. Gói offline trong delivery/ hiện chỉ tới `5a42412` ngày 12/12.
 
 ## 4. Môi trường
 MacBook Pro M5, RAM 32 GB; Ubuntu ARM trong VM topic08. Phiên bản và image ghim xem README, Compose và topology.
@@ -20,6 +20,8 @@ Host A/B qua SR Linux ethernet-1/1, ethernet-1/2; quản trị 172.20.8.11. gNMI
 README.md, scripts/, docs/, evidence/, experiments/. Commit liên quan trong gói Git: 59ebf02, cc8d4da, 98beede, b07bfe2. Bản đóng gói cuối: git rev-parse main.
 
 ## 7. Kiểm thử
+Đã đổi chu kỳ collector từ 5 s sang 8 s rồi về 5 s trên VM. Cả hai lần start.sh đều hoàn tất, SubscribeRequest ghi nhận đúng chu kỳ. Prometheus và SNMP exporter giữ cùng container.
+
 T-E1: start.sh exit 0 sau khi VM khởi động lại; evidence/run-20261213T141045Z-FPu8gl và experiments/raw/20261213T140531805176Z và experiments/results/20261213T140531805176Z.csv sinh từ stack vừa dựng lại.
 
 ## 8. Blocker
@@ -35,4 +37,4 @@ Sửa 13/12: scripts/start.sh (dựng lại lab khi host mất eth1), scripts/co
 Hai thành viên duyệt hồ sơ, tự viết báo cáo và xác nhận nơi nộp.
 
 ## 12. Kết luận
-PASS WITH LIMITATIONS — Chưa thử trên máy thứ hai. Repo local chưa có commit (lịch sử nằm trong delivery/*.bundle); cần commit các thay đổi 13/12.
+PASS WITH LIMITATIONS — Chưa thử trên máy thứ hai. Bản Git đã push ngày 13/12 kết thúc ở `1cd5e1a`. Gói offline trong delivery/ hiện chỉ tới `5a42412` ngày 12/12.

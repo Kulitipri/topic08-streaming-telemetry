@@ -14,3 +14,5 @@ Ngày và giờ nêu dưới đây dùng giờ Việt Nam. Các tệp ngày 11/1
 | run-20261213T141045Z-FPu8gl | collect.sh trên bản tích hợp ngày 13/12, 21:10 giờ VN: RPC tại 172.20.8.11, ifName, targets, truy vấn Grafana |
 | phase-c/portdown-20261213T140346Z | Thử CongRouterBiNgat ngày 13/12: tắt rồi bật ethernet-1/2, trạng thái rule mỗi 5 s (giờ UTC trong log) |
 | ../experiments/raw/20261213T140531805176Z | experiment.sh trên bản tích hợp ngày 13/12: bốn cửa sổ, JSON gốc, iperf3, firing và phục hồi; CSV cùng mã ở experiments/results |
+| run-20261213T143431Z-3PStyP | Lần thu thứ hai sau khi giới hạn thời gian ngay trong container, có 4 timestamp STREAM và 10 chuỗi trạng thái/byte/gói qua Grafana. |
+| ../experiments/raw/20261213T143454816167Z | Lần đo sau khi đợi cả hai scrape qua biên cuối. Bảng CSV cùng mã tái tạo được từ Prometheus trên đủ 16 dòng. |

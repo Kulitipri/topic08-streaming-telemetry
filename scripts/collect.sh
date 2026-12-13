@@ -25,23 +25,10 @@ gnmi() {
 }
 gnmi capabilities > "$out/capabilities.txt"
 gnmi get --path '/interface[name=ethernet-1/1]/statistics/in-octets' > "$out/get.json"
-timeout 17 docker compose exec -T gnmic /app/gnmic --address 172.20.8.11:57400 --skip-verify --encoding json_ietf subscribe \
+docker compose exec -T gnmic timeout -k 3 17 /app/gnmic --address 172.20.8.11:57400 --skip-verify --encoding json_ietf subscribe \
   --path '/interface[name=ethernet-1/1]/statistics/in-octets' --mode stream \
-  --stream-mode sample --sample-interval 5s > "$out/stream.txt" || { rc=$?; [[ $rc == 124 ]] || exit "$rc"; }
-test -s "$out/stream.txt"
+  --stream-mode sample --sample-interval 5s > "$out/stream.txt" || { rc=$?; [[ $rc == 143 || $rc == 124 ]] || exit "$rc"; }
 docker exec clab-topic08-host-a snmpwalk -On -v2c -c public 172.20.8.11 .1.3.6.1.2.1.31.1.1.1.1 > "$out/ifName.txt"
 curl -fsS http://localhost:9804/metrics | grep -E '^srl_interface_(statistics_(in|out)_(octets|packets)|oper_state)' > "$out/metrics.txt"
 curl -fsS http://localhost:9090/api/v1/targets > "$out/targets.json"
-curl -fsSG http://localhost:3000/api/datasources/proxy/uid/prometheus/api/v1/query \
-  --data-urlencode 'query=srl_interface_oper_state' > "$out/grafana-query.json"
-python3 - "$out" <<'PY'
-import json, sys
-from pathlib import Path
-p = Path(sys.argv[1])
-health = {t["labels"]["job"]: t["health"] for t in json.loads((p/"targets.json").read_text())["data"]["activeTargets"]}
-if any(health.get(j) != "up" for j in ("gnmic","snmp")):
-    sys.exit("Target cần UP: " + str(health))
-result = json.loads((p/"grafana-query.json").read_text())["data"]["result"]
-if {s["metric"]["interface_name"] for s in result} != {"ethernet-1/1","ethernet-1/2"}:
-    sys.exit("Grafana chưa trả đủ hai cổng")
-PY
+python3 "$REPO/scripts/check_telemetry.py" "$out"
