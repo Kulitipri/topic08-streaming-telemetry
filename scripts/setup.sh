@@ -11,11 +11,6 @@ if ! command -v docker >/dev/null || ! command -v containerlab >/dev/null; then
   echo "Đã cài xong. Hãy mở lại terminal rồi chạy lại scripts/setup.sh."; exit 0
 fi
 
-if [ ! -f .env ]; then
-  pw="$(od -An -N12 -tx1 /dev/urandom | tr -d ' \n')"
-  sed "s/^GRAFANA_ADMIN_PASSWORD=.*/GRAFANA_ADMIN_PASSWORD=$pw/" .env.example > .env
-  chmod 600 .env
-  echo "Đã tạo .env"
-fi
+python3 scripts/lab_security.py init
 docker --version; docker compose version; containerlab version | grep -i "version:"
 echo "Sẵn sàng. Chạy tiếp: scripts/start.sh"

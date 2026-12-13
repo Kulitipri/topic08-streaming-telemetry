@@ -59,7 +59,8 @@ for _ in $(seq 30); do
 done
 [ -n "$ok" ] || { echo "Sau 60 giây A vẫn không ping được B." >&2; exit 1; }
 
-TOPIC08_GNMIC_DIGEST=$(digest_files configs/gnmic)
+python3 scripts/lab_security.py router
+TOPIC08_GNMIC_DIGEST=$(digest_files configs/gnmic "$CLAB_LABDIR_BASE/clab-topic08/.tls/ca/ca.pem")
 TOPIC08_GRAFANA_DIGEST=$(digest_files grafana/provisioning)
 export TOPIC08_GNMIC_DIGEST TOPIC08_GRAFANA_DIGEST
 docker compose up -d --quiet-pull

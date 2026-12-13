@@ -1,0 +1,9 @@
+auths:
+  topic08_v3:
+    version: 3
+    security_level: authPriv
+    username: telemetry
+    auth_protocol: SHA256
+    password: ${SNMP_AUTH_PASSWORD}
+    priv_protocol: AES
+    priv_password: ${SNMP_PRIV_PASSWORD}

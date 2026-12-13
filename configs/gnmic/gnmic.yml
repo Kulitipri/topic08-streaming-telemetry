@@ -1,5 +1,5 @@
 # Tài khoản lấy từ biến GNMIC_USERNAME / GNMIC_PASSWORD (xem docker-compose.yml).
-skip-verify: true        # lab: có TLS nhưng không kiểm tra chứng chỉ tự ký
+tls-ca: /etc/gnmic-ca.pem
 encoding: json_ietf
 log: true                # xem bằng: docker logs topic08-gnmic-1
 

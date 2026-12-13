@@ -14,7 +14,7 @@ scrape_configs:
     metrics_path: /snmp
     params:
       module: [if_mib]
-      auth: [public_v2]
+      auth: [topic08_v3]
     static_configs:
       - targets: ["172.20.8.11"]
     relabel_configs:

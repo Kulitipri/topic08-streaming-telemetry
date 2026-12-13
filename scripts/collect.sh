@@ -21,14 +21,14 @@ docker exec clab-topic08-host-a ip route get 10.10.2.10 > "$out/route.txt"
 docker exec clab-topic08-host-a ping -c 3 10.10.2.10 > "$out/ping.txt"
 # Container gNMIc đã nhận thông tin xác thực qua Compose.
 gnmi() {
-  docker compose exec -T gnmic /app/gnmic --address 172.20.8.11:57400 --skip-verify --encoding json_ietf "$@"
+  docker compose exec -T gnmic /app/gnmic --address 172.20.8.11:57400 --tls-ca /etc/gnmic-ca.pem --encoding json_ietf "$@"
 }
 gnmi capabilities > "$out/capabilities.txt"
 gnmi get --path '/interface[name=ethernet-1/1]/statistics/in-octets' > "$out/get.json"
-docker compose exec -T gnmic timeout -k 3 17 /app/gnmic --address 172.20.8.11:57400 --skip-verify --encoding json_ietf subscribe \
+docker compose exec -T gnmic timeout -k 3 17 /app/gnmic --address 172.20.8.11:57400 --tls-ca /etc/gnmic-ca.pem --encoding json_ietf subscribe \
   --path '/interface[name=ethernet-1/1]/statistics/in-octets' --mode stream \
   --stream-mode sample --sample-interval 5s > "$out/stream.txt" || { rc=$?; [[ $rc == 143 || $rc == 124 ]] || exit "$rc"; }
-docker exec clab-topic08-host-a snmpwalk -On -v2c -c public 172.20.8.11 .1.3.6.1.2.1.31.1.1.1.1 > "$out/ifName.txt"
+python3 scripts/lab_security.py ifname > "$out/ifName.txt"
 curl -fsS http://localhost:9804/metrics | grep -E '^srl_interface_(statistics_(in|out)_(octets|packets)|oper_state)' > "$out/metrics.txt"
 curl -fsS http://localhost:9090/api/v1/targets > "$out/targets.json"
 python3 "$REPO/scripts/check_telemetry.py" "$out"

@@ -15,7 +15,14 @@ services:
     environment:
       GNMIC_USERNAME: ${SRL_USERNAME:?chay scripts/setup.sh truoc}
       GNMIC_PASSWORD: ${SRL_PASSWORD:?chay scripts/setup.sh truoc}
-    volumes: ["./configs/gnmic/gnmic.yml:/etc/gnmic.yml:ro"]
+    volumes:
+      - ./configs/gnmic/gnmic.yml:/etc/gnmic.yml:ro
+      - type: bind
+        source: ${CLAB_LABDIR_BASE:-${HOME}/.topic08-lab}/clab-topic08/.tls/ca/ca.pem
+        target: /etc/gnmic-ca.pem
+        read_only: true
+        bind:
+          create_host_path: false
     ports: ["127.0.0.1:9804:9804"]
     restart: unless-stopped
 
@@ -29,6 +36,14 @@ services:
 
   snmp-exporter:
     image: prom/snmp-exporter:v0.31.0
+    command:
+      - --config.file=/etc/snmp_exporter/snmp.yml
+      - --config.file=/etc/snmp_exporter/topic08.yml
+      - --config.expand-environment-variables
+    environment:
+      SNMP_AUTH_PASSWORD: ${SNMP_AUTH_PASSWORD:?chay scripts/setup.sh truoc}
+      SNMP_PRIV_PASSWORD: ${SNMP_PRIV_PASSWORD:?chay scripts/setup.sh truoc}
+    volumes: ["./configs/snmp/auth.yml:/etc/snmp_exporter/topic08.yml:ro"]
     restart: unless-stopped
 
   grafana:
@@ -37,8 +52,7 @@ services:
       topic08.provisioning: ${TOPIC08_GRAFANA_DIGEST:-}
     environment:
       GF_SECURITY_ADMIN_PASSWORD: ${GRAFANA_ADMIN_PASSWORD:?chay scripts/setup.sh truoc}
-      GF_AUTH_ANONYMOUS_ENABLED: "true"      # xem không cần đăng nhập
-      GF_AUTH_ANONYMOUS_ORG_ROLE: Viewer
+      GF_AUTH_ANONYMOUS_ENABLED: "false"
       GF_DASHBOARDS_DEFAULT_HOME_DASHBOARD_PATH: /var/lib/grafana/dashboards/topic08.json
     volumes:
       - ./grafana/provisioning:/etc/grafana/provisioning:ro

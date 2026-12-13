@@ -1,0 +1,10 @@
+srl_interface_oper_state{interface_name="ethernet-1/1",source="srl",subscription_name="port"} 1
+srl_interface_oper_state{interface_name="ethernet-1/2",source="srl",subscription_name="port"} 1
+srl_interface_statistics_in_octets{interface_name="ethernet-1/1",source="srl",subscription_name="port"} 1.21107348e+08
+srl_interface_statistics_in_octets{interface_name="ethernet-1/2",source="srl",subscription_name="port"} 1.21114995e+08
+srl_interface_statistics_in_packets{interface_name="ethernet-1/1",source="srl",subscription_name="port"} 125002
+srl_interface_statistics_in_packets{interface_name="ethernet-1/2",source="srl",subscription_name="port"} 125138
+srl_interface_statistics_out_octets{interface_name="ethernet-1/1",source="srl",subscription_name="port"} 1.21659907e+08
+srl_interface_statistics_out_octets{interface_name="ethernet-1/2",source="srl",subscription_name="port"} 1.21652279e+08
+srl_interface_statistics_out_packets{interface_name="ethernet-1/1",source="srl",subscription_name="port"} 125365
+srl_interface_statistics_out_packets{interface_name="ethernet-1/2",source="srl",subscription_name="port"} 125239

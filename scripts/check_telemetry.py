@@ -1,14 +1,18 @@
 """Kiểm bằng chứng STREAM và các chuỗi dùng trong dashboard Topic 08."""
+import base64
 import json
 import math
 import re
 import sys
 import time
 from datetime import datetime
+from functools import lru_cache
 from pathlib import Path
 from urllib.error import URLError
 from urllib.parse import urlencode
-from urllib.request import urlopen
+from urllib.request import Request, urlopen
+
+from lab_security import compose_config
 
 PORTS = {"ethernet-1/1", "ethernet-1/2"}
 METRICS = {"srl_interface_oper_state"} | {
@@ -62,9 +66,17 @@ def fetch(url):
         return response.read()
 
 
+@lru_cache(maxsize=1)
+def grafana_credentials():
+    password = compose_config()["grafana"]["environment"]["GF_SECURITY_ADMIN_PASSWORD"]
+    return "Basic " + base64.b64encode(f"admin:{password}".encode()).decode()
+
+
 def dashboard_query():
     selector = '{job="gnmic",__name__=~"' + "|".join(sorted(METRICS)) + '"}'
-    return json.loads(fetch(GRAFANA_API + "?" + urlencode({"query": selector})))
+    request = Request(GRAFANA_API + "?" + urlencode({"query": selector}),
+                      headers={"Authorization": grafana_credentials()})
+    return json.loads(fetch(request))
 
 
 def verify_series(rows, source):
