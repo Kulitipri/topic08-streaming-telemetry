@@ -1,0 +1,46 @@
+{
+  "groups": [
+    {
+      "name": "topic08",
+      "file": "/etc/prometheus/alerts.yml",
+      "rules": [
+        {
+          "state": "inactive",
+          "name": "CongRouterBiNgat",
+          "query": "srl_interface_oper_state{job=\"gnmic\"} == 0",
+          "duration": 10,
+          "keepFiringFor": 0,
+          "labels": {},
+          "annotations": {
+            "summary": "Cổng {{ $labels.interface_name }} đang DOWN"
+          },
+          "alerts": [],
+          "health": "ok",
+          "evaluationTime": 0.000303957,
+          "lastEvaluation": "2026-12-14T02:52:40.466340206Z",
+          "type": "alerting"
+        },
+        {
+          "state": "inactive",
+          "name": "LuuLuongCao",
+          "query": "rate(srl_interface_statistics_in_octets{job=\"gnmic\"}[30s]) * 8 > 3000000",
+          "duration": 10,
+          "keepFiringFor": 0,
+          "labels": {},
+          "annotations": {
+            "summary": "RX trên {{ $labels.interface_name }} vượt 3 Mbit/s"
+          },
+          "alerts": [],
+          "health": "ok",
+          "evaluationTime": 0.000123708,
+          "lastEvaluation": "2026-12-14T02:52:40.466650996Z",
+          "type": "alerting"
+        }
+      ],
+      "interval": 5,
+      "limit": 0,
+      "evaluationTime": 0.002225614,
+      "lastEvaluation": "2026-12-14T02:52:40.464552881Z"
+    }
+  ]
+}

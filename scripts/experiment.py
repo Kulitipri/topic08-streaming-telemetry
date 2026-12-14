@@ -17,7 +17,9 @@ METRICS = {
     "snmp": {"RX": "ifHCInOctets", "TX": "ifHCOutOctets"},
 }
 HEADERS = ("phase", "interface", "direction", "ifIndex", "gnmi_t0", "gnmi_t1",
-           "snmp_t0", "snmp_t1", "gnmi_delta_B", "snmp_delta_B", "diff_pct", "status")
+           "snmp_t0", "snmp_t1", "gnmi_delta_B", "snmp_delta_B", "diff_pct", "status",
+           "abs_diff_B", "load_end", "gnmi_first_s", "snmp_first_s",
+           "gnmi_last_s", "snmp_last_s")
 
 
 def api(endpoint, **params):
@@ -48,7 +50,7 @@ def boundary_delta(series, start, end):
     return times[left], times[right], values[-1] - values[0]
 
 
-def compare(phase, data, start, end):
+def compare(phase, data, start, end, load_end=None):
     for port in PORTS:
         for direction in ("RX", "TX"):
             row = dict(phase=phase, interface=port, direction=direction)
@@ -62,10 +64,20 @@ def compare(phase, data, start, end):
                         row["ifIndex"] = matches[0]["metric"]["ifIndex"]
                     t0, t1, delta = boundary_delta(matches[0], start, end)
                     row.update({source+"_t0": t0, source+"_t1": t1, source+"_delta_B": delta})
+                    if load_end is not None:
+                        # Bỏ qua dao động nhỏ trong mức dung sai nền 1 kbit/s.
+                        points = matches[0]["values"]
+                        changes = [t for (prev, a), (t, b) in zip(points, points[1:])
+                                   if t0 < t <= t1 and int(b)-int(a) > 125 * (t-prev)]
+                        row["load_end"] = load_end
+                        if changes:
+                            row[source+"_first_s"] = round(changes[0] - start, 3)
+                            row[source+"_last_s"] = round(changes[-1] - load_end, 3)
                 if any(abs(row["gnmi_"+k] - row["snmp_"+k]) > 5 for k in ("t0", "t1")):
                     raise ValueError("lệch biên quá một kỳ scrape")
                 base = row["gnmi_delta_B"]
-                row["diff_pct"] = 100 * abs(row["snmp_delta_B"] - base) / base if base else ""
+                row["abs_diff_B"] = abs(row["snmp_delta_B"] - base)
+                row["diff_pct"] = 100 * row["abs_diff_B"] / base if base else ""
                 row["status"] = "ok" if base else "zero-reference"
             except (ValueError, KeyError) as err:
                 row["status"] = str(err)
@@ -94,11 +106,28 @@ def wait_for_scrapes(end):
     raise RuntimeError("Chưa có scrape thành công của cả hai nguồn sau biên cuối")
 
 
+def settled_end(start, load_end, baseline):
+    # 30 s phủ chu kỳ cập nhật 20 s đã quan sát và hai lượt scrape.
+    # Đánh giá từng nguồn độc lập, không dùng sai lệch để chọn biên.
+    deadline = time.monotonic() + 90
+    time.sleep(30)
+    while time.monotonic() < deadline:
+        end = time.time()
+        wait_for_scrapes(end)
+        data = snapshot(start, end)
+        if not recovery_problems(baseline, data):
+            return end
+        print(f"Chờ bộ đếm ổn định sau {end-load_end:.1f} s", flush=True)
+        time.sleep(1)
+    raise RuntimeError("Bộ đếm chưa về mức nền trong thời gian chờ")
+
+
 def measure_phases(raw):
     windows = {}
     for phase in ("baseline", "forward", "reverse", "stop"):
         print(phase, flush=True)
         start = time.time()
+        load_end = None
         if phase in ("forward", "reverse"):
             command = ["docker", "exec", "clab-topic08-host-a", "iperf3", "-J", "-c",
                        "10.10.2.10", "-b", "4M", "-t", "75"]
@@ -106,12 +135,18 @@ def measure_phases(raw):
                 command.append("-R")
             with (raw / (phase + "-iperf.json")).open("x") as log:
                 subprocess.run(command, stdout=log, check=True)
+            load_end = time.time()
+            end = settled_end(start, load_end, baseline)
+            print(f"{phase} ổn định sau {end-load_end:.1f} s", flush=True)
         else:
             time.sleep(60)
-        end = time.time()
-        windows[phase] = (start, end)
+            end = time.time()
+            if phase == "baseline":
+                wait_for_scrapes(end)
+                baseline = snapshot(start, end)
+        windows[phase] = (start, end, load_end)
         # Giữ biên các pha đã chạy nếu iperf hoặc một scrape sau đó lỗi.
-        save(raw / (phase + ".json"), dict(start=start, end=end, status="awaiting-scrapes"))
+        save(raw / (phase + ".json"), dict(start=start, end=end, load_end=load_end, status="awaiting-scrapes"))
     return windows
 
 
@@ -165,8 +200,9 @@ def main():
     with out.open("x", newline="") as handle:
         writer = csv.DictWriter(handle, fieldnames=HEADERS)
         writer.writeheader()
-        for phase, (start, end) in windows.items():
+        for phase, (start, end, load_end) in windows.items():
             data = snapshot(start, end)
+            data["load_end"] = load_end
             save(raw / (phase + ".json"), data)
             if phase == "baseline":
                 baseline = data
@@ -176,7 +212,7 @@ def main():
                 except ValueError as error:
                     problems.append(f"Chưa so được tốc độ phục hồi: {error}")
             snap, alerts = data["counters"], data["firing"]
-            rows = list(compare(phase, snap, start, end))
+            rows = list(compare(phase, snap, start, end, load_end))
             writer.writerows(rows)
             handle.flush()
             problems += [phase + ": " + r["status"] for r in rows if r["status"] not in ("ok", "zero-reference")]
