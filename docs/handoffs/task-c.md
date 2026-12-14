@@ -1,4 +1,11 @@
 # Task C · Dashboard và cảnh báo
+
+## Cập nhật bàn giao ngày 14/12/2026
+
+Đã bổ sung ảnh và video. Lưu lượng cao firing trên 1/1 khi thuận và 1/2 khi ngược, sau đó inactive. Tắt cổng 1/2 lúc 04:36:29 UTC, ghi nhận firing lúc 04:36:45, bật lại lúc 04:36:53 và inactive lúc 04:37:02. Ping lại đạt 3/3. Xem [hồ sơ cuối](final.md) và [ảnh, log](../../evidence/final/README.md).
+
+## Hồ sơ giai đoạn trước
+
 Cập nhật 13/12/2026 sau lần chạy bản tích hợp trên VM topic08 · Đề xuất PASS. Trạng thái cuối do thành viên nghiệm thu quyết định.
 
 ## 1. Mục tiêu

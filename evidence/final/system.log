@@ -1,0 +1,57 @@
+Mon Dec 14 04:30:32 UTC 2026
+bash /tmp/t08f/system
+ProductName:		macOS
+ProductVersion:		27.2.1
+BuildVersion:		26B131
+hw.model: Mac17,2
+machdep.cpu.brand_string: Apple M5
+hw.memsize: 34359738368
+hw.ncpu: 10
+Version: 2.2.5 (2020500)
+Commit: bf842321f95fc3ca7cda3227bf0cd41cb188c471 (v2.2.5)
+topic08        running   ubuntu  noble  arm64  6.7 GB  192.168.139.200
+topic08-gnmic-1   ghcr.io/openconfig/gnmic:0.50.0   Up 2 hours
+clab-topic08-srl   ghcr.io/nokia/srlinux:25.10.5-111   Up 2 hours
+clab-topic08-srl-netns   ghcr.io/nokia/srlinux:25.10.5-111   Up 2 hours
+clab-topic08-host-a   alpine:3.22   Up 2 hours
+clab-topic08-host-b   alpine:3.22   Up 2 hours
+topic08-snmp-exporter-1   prom/snmp-exporter:v0.31.0   Up 2 hours
+topic08-grafana-1   grafana/grafana:13.4.0   Up 2 hours
+topic08-prometheus-1   prom/prometheus:v3.17.0   Up 2 hours
+alpine@sha256:49340b346798875b5592e5d420241f2f9cfba5f47e62ebb1446a1b34734e898f
+ghcr.io/nokia/srlinux@sha256:810076059c7ad1ba6e6556e6a7e06844eff8ade25eeced48e2ff20dcb9c6c091
+ghcr.io/openconfig/gnmic@sha256:b93295aed11b06ff18b1825c9fbc1772a9593b6f7494d0e1244340f09050147c
+grafana/grafana@sha256:0dcf4655bb133fe9f477dadc16c89b28d3da234b4598221ea693c391ac0d68b2
+prom/prometheus@sha256:a6f2ddb4d32d78318cb4b13444db5bc15121785be19b74599ae1067a9a20761c
+prom/snmp-exporter@sha256:e5f1aba929145cea2a3bad89c29959efaec0dc26fb87e3761414616a1a392c1c
+iperf 3.19.1 (cJSON 1.7.15)
+NET-SNMP version: 5.9.4
+Python 3.12.3
+1: lo    inet 127.0.0.1/8 scope host lo\       valid_lft forever preferred_lft forever
+17: eth0    inet 172.20.8.21/24 brd 172.20.8.255 scope global eth0\       valid_lft forever preferred_lft forever
+24: eth1    inet 10.10.1.10/24 scope global eth1\       valid_lft forever preferred_lft forever
+1: lo    inet 127.0.0.1/8 scope host lo\       valid_lft forever preferred_lft forever
+19: eth0    inet 172.20.8.22/24 brd 172.20.8.255 scope global eth0\       valid_lft forever preferred_lft forever
+26: eth1    inet 10.10.2.10/24 scope global eth1\       valid_lft forever preferred_lft forever
++---------------------+----------------------------------+----------------------------------+----------------------------------+----------------------------------+----------------------------------+
+|        Port         |           Admin State            |            Oper State            |              Speed               |               Type               |           Description            |
++=====================+==================================+==================================+==================================+==================================+==================================+
+| ethernet-1/1        | enable                           | up                               | 25G                              |                                  | Phia host-a                      |
+| ethernet-1/2        | enable                           | up                               | 25G                              |                                  | Phia host-b                      |
++---------------------+----------------------------------+----------------------------------+----------------------------------+----------------------------------+----------------------------------+
+traceroute to 10.10.2.10 (10.10.2.10), 4 hops max, 46 byte packets
+ 1  10.10.1.1  13.131 ms  1.047 ms  2.710 ms
+ 2  10.10.2.10  0.013 ms  0.026 ms  0.023 ms
+Grafana anonymous /api/dashboards/uid/topic08 HTTP 401
+Can't use SSL_get_servername
+CONNECTION ESTABLISHED
+Protocol version: TLSv1.3
+Ciphersuite: TLS_AES_256_GCM_SHA384
+Requested Signature Algorithms: ECDSA+SHA256:ECDSA+SHA384:ECDSA+SHA512:Ed25519:Ed448:RSA-PSS+SHA256:RSA-PSS+SHA384:RSA-PSS+SHA512:RSA-PSS+SHA256:RSA-PSS+SHA384:RSA-PSS+SHA512:RSA+SHA256:RSA+SHA384:RSA+SHA512:ECDSA+SHA224:RSA+SHA224
+Peer certificate: C = US, L = , O = containerlab, OU = , CN = srl.topic08.io
+Hash used: SHA256
+Signature type: RSA-PSS
+Verification: OK
+Server Temp Key: ECDH, prime256v1, 256 bits
+DONE
+exit=0 Mon Dec 14 04:30:33 UTC 2026

@@ -1,0 +1,36 @@
+Mon Dec 14 04:37:06 UTC 2026
+python3 /tmp/t08f/verify.py
+forward [('CongRouterBiNgat', 'inactive', []), ('LuuLuongCao', 'firing', ['ethernet-1/1'])]
+rate(srl_interface_statistics_in_octets{job="gnmic"}[30s]) ethernet-1/1 OK
+rate(srl_interface_statistics_in_packets{job="gnmic"}[30s]) ethernet-1/1 OK
+rate(srl_interface_statistics_out_octets{job="gnmic"}[30s]) ethernet-1/2 OK
+rate(srl_interface_statistics_out_packets{job="gnmic"}[30s]) ethernet-1/2 OK
+reverse [('CongRouterBiNgat', 'inactive', []), ('LuuLuongCao', 'firing', ['ethernet-1/2'])]
+rate(srl_interface_statistics_in_octets{job="gnmic"}[30s]) ethernet-1/2 OK
+rate(srl_interface_statistics_in_packets{job="gnmic"}[30s]) ethernet-1/2 OK
+rate(srl_interface_statistics_out_octets{job="gnmic"}[30s]) ethernet-1/1 OK
+rate(srl_interface_statistics_out_packets{job="gnmic"}[30s]) ethernet-1/1 OK
+stop [('CongRouterBiNgat', 'inactive', []), ('LuuLuongCao', 'inactive', [])]
+down [('CongRouterBiNgat', 'firing', ['ethernet-1/2']), ('LuuLuongCao', 'inactive', [])]
+Traceback (most recent call last):
+  File "/tmp/t08f/verify.py", line 5, in <module>
+    rules=json.load(open(e/(name+'-rules.json')))['data']['groups'][0]['rules']
+                    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+FileNotFoundError: [Errno 2] No such file or directory: 'evidence/final/up-rules.json'
+exit=1 Mon Dec 14 04:37:06 UTC 2026
+Mon Dec 14 04:37:15 UTC 2026
+python3 /tmp/t08f/verify.py
+forward [('CongRouterBiNgat', 'inactive', []), ('LuuLuongCao', 'firing', ['ethernet-1/1'])]
+rate(srl_interface_statistics_in_octets{job="gnmic"}[30s]) ethernet-1/1 OK
+rate(srl_interface_statistics_in_packets{job="gnmic"}[30s]) ethernet-1/1 OK
+rate(srl_interface_statistics_out_octets{job="gnmic"}[30s]) ethernet-1/2 OK
+rate(srl_interface_statistics_out_packets{job="gnmic"}[30s]) ethernet-1/2 OK
+reverse [('CongRouterBiNgat', 'inactive', []), ('LuuLuongCao', 'firing', ['ethernet-1/2'])]
+rate(srl_interface_statistics_in_octets{job="gnmic"}[30s]) ethernet-1/2 OK
+rate(srl_interface_statistics_in_packets{job="gnmic"}[30s]) ethernet-1/2 OK
+rate(srl_interface_statistics_out_octets{job="gnmic"}[30s]) ethernet-1/1 OK
+rate(srl_interface_statistics_out_packets{job="gnmic"}[30s]) ethernet-1/1 OK
+stop [('CongRouterBiNgat', 'inactive', []), ('LuuLuongCao', 'inactive', [])]
+down [('CongRouterBiNgat', 'firing', ['ethernet-1/2']), ('LuuLuongCao', 'inactive', [])]
+up [('CongRouterBiNgat', 'inactive', []), ('LuuLuongCao', 'inactive', [])]
+exit=0 Mon Dec 14 04:37:15 UTC 2026

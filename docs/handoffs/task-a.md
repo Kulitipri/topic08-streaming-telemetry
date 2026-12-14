@@ -1,4 +1,11 @@
 # Task A · Hạ tầng và RPC
+
+## Cập nhật bàn giao ngày 14/12/2026
+
+Trên topic08, traceroute qua 10.10.1.1, ping 3/3, Capabilities và Get thành công. STREAM trả bốn mẫu cách nhau 5 giây qua TLS đã xác minh. Xem [hồ sơ cuối](final.md) và [ảnh, log](../../evidence/final/README.md).
+
+## Hồ sơ giai đoạn trước
+
 Cập nhật 13/12/2026 sau lần chạy bản tích hợp trên VM topic08 · Đề xuất PASS. Trạng thái cuối do thành viên nghiệm thu quyết định.
 
 ## 1. Mục tiêu

@@ -1,0 +1,114 @@
+{
+  "rate(srl_interface_statistics_in_octets{job=\"gnmic\"}[30s])": [
+    {
+      "metric": {
+        "instance": "gnmic:9804",
+        "interface_name": "ethernet-1/1",
+        "job": "gnmic",
+        "source": "srl",
+        "subscription_name": "port"
+      },
+      "value": [
+        1797223010.752,
+        "0"
+      ]
+    },
+    {
+      "metric": {
+        "instance": "gnmic:9804",
+        "interface_name": "ethernet-1/2",
+        "job": "gnmic",
+        "source": "srl",
+        "subscription_name": "port"
+      },
+      "value": [
+        1797223010.752,
+        "0"
+      ]
+    }
+  ],
+  "rate(srl_interface_statistics_in_packets{job=\"gnmic\"}[30s])": [
+    {
+      "metric": {
+        "instance": "gnmic:9804",
+        "interface_name": "ethernet-1/1",
+        "job": "gnmic",
+        "source": "srl",
+        "subscription_name": "port"
+      },
+      "value": [
+        1797223010.752,
+        "0"
+      ]
+    },
+    {
+      "metric": {
+        "instance": "gnmic:9804",
+        "interface_name": "ethernet-1/2",
+        "job": "gnmic",
+        "source": "srl",
+        "subscription_name": "port"
+      },
+      "value": [
+        1797223010.752,
+        "0"
+      ]
+    }
+  ],
+  "rate(srl_interface_statistics_out_octets{job=\"gnmic\"}[30s])": [
+    {
+      "metric": {
+        "instance": "gnmic:9804",
+        "interface_name": "ethernet-1/1",
+        "job": "gnmic",
+        "source": "srl",
+        "subscription_name": "port"
+      },
+      "value": [
+        1797223010.752,
+        "7.6390833100028"
+      ]
+    },
+    {
+      "metric": {
+        "instance": "gnmic:9804",
+        "interface_name": "ethernet-1/2",
+        "job": "gnmic",
+        "source": "srl",
+        "subscription_name": "port"
+      },
+      "value": [
+        1797223010.752,
+        "0"
+      ]
+    }
+  ],
+  "rate(srl_interface_statistics_out_packets{job=\"gnmic\"}[30s])": [
+    {
+      "metric": {
+        "instance": "gnmic:9804",
+        "interface_name": "ethernet-1/1",
+        "job": "gnmic",
+        "source": "srl",
+        "subscription_name": "port"
+      },
+      "value": [
+        1797223010.752,
+        "0.03999520057593089"
+      ]
+    },
+    {
+      "metric": {
+        "instance": "gnmic:9804",
+        "interface_name": "ethernet-1/2",
+        "job": "gnmic",
+        "source": "srl",
+        "subscription_name": "port"
+      },
+      "value": [
+        1797223010.752,
+        "0"
+      ]
+    }
+  ]
+}

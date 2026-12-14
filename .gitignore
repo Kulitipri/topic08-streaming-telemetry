@@ -6,3 +6,11 @@ clab-*/
 __pycache__/
 delivery/*.bundle
 /documents/
+.env.*
+!.env.example
+*.key
+*.p12
+*.pfx
+*.pem
+delivery/*.zip
+delivery/*.diff

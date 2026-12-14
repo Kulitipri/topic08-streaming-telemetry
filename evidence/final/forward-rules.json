@@ -1,0 +1,66 @@
+{
+  "status": "success",
+  "data": {
+    "groups": [
+      {
+        "name": "topic08",
+        "file": "/etc/prometheus/alerts.yml",
+        "rules": [
+          {
+            "state": "inactive",
+            "name": "CongRouterBiNgat",
+            "query": "srl_interface_oper_state{job=\"gnmic\"} == 0",
+            "duration": 10,
+            "keepFiringFor": 0,
+            "labels": {},
+            "annotations": {
+              "summary": "Cổng {{ $labels.interface_name }} đang DOWN"
+            },
+            "alerts": [],
+            "health": "ok",
+            "evaluationTime": 0.000329874,
+            "lastEvaluation": "2026-12-14T04:32:15.466685577Z",
+            "type": "alerting"
+          },
+          {
+            "state": "firing",
+            "name": "LuuLuongCao",
+            "query": "rate(srl_interface_statistics_in_octets{job=\"gnmic\"}[30s]) * 8 > 3000000",
+            "duration": 10,
+            "keepFiringFor": 0,
+            "labels": {},
+            "annotations": {
+              "summary": "RX trên {{ $labels.interface_name }} vượt 3 Mbit/s"
+            },
+            "alerts": [
+              {
+                "labels": {
+                  "alertname": "LuuLuongCao",
+                  "instance": "gnmic:9804",
+                  "interface_name": "ethernet-1/1",
+                  "job": "gnmic",
+                  "source": "srl",
+                  "subscription_name": "port"
+                },
+                "annotations": {
+                  "summary": "RX trên ethernet-1/1 vượt 3 Mbit/s"
+                },
+                "state": "firing",
+                "activeAt": "2026-12-14T04:31:55.464197765Z",
+                "value": "4.25490112e+06"
+              }
+            ],
+            "health": "ok",
+            "evaluationTime": 0.000492415,
+            "lastEvaluation": "2026-12-14T04:32:15.46703216Z",
+            "type": "alerting"
+          }
+        ],
+        "interval": 5,
+        "limit": 0,
+        "evaluationTime": 0.000908665,
+        "lastEvaluation": "2026-12-14T04:32:15.466632536Z"
+      }
+    ]
+  }
+}

@@ -1,0 +1,14 @@
+Mon Dec 14 04:30:23 UTC 2026
+./scripts/experiment.sh
+Dữ liệu gốc: /Users/KhaiNT/topic08-streaming-telemetry/experiments/raw/20261214T043023939243Z
+baseline
+forward
+Chờ bộ đếm ổn định sau 30.0 s
+forward ổn định sau 36.0 s
+reverse
+Chờ bộ đếm ổn định sau 30.0 s
+Chờ bộ đếm ổn định sau 36.0 s
+reverse ổn định sau 41.1 s
+stop
+Bảng kết quả: /Users/KhaiNT/topic08-streaming-telemetry/experiments/results/20261214T043023939243Z.csv
+exit=0 Mon Dec 14 04:36:29 UTC 2026

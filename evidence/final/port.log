@@ -1,0 +1,37 @@
+Mon Dec 14 04:36:29 UTC 2026
+bash /tmp/t08f/port
+Mon Dec 14 04:36:29 UTC 2026
+sr_cli -d -c --pre-command 'enter candidate private' 'set / interface ethernet-1/2 admin-state disable'
+All changes have been committed. Leaving candidate mode.
+Mon Dec 14 04:36:30 UTC 2026
+CongRouterBiNgat inactive
+Mon Dec 14 04:36:33 UTC 2026
+CongRouterBiNgat inactive
+Mon Dec 14 04:36:36 UTC 2026
+CongRouterBiNgat pending
+Mon Dec 14 04:36:39 UTC 2026
+CongRouterBiNgat pending
+Mon Dec 14 04:36:42 UTC 2026
+CongRouterBiNgat pending
+Mon Dec 14 04:36:45 UTC 2026
+CongRouterBiNgat firing
+Mon Dec 14 04:36:53 UTC 2026
+sr_cli -d -c --pre-command 'enter candidate private' 'set / interface ethernet-1/2 admin-state enable'
+All changes have been committed. Leaving candidate mode.
+Mon Dec 14 04:36:53 UTC 2026
+CongRouterBiNgat firing
+Mon Dec 14 04:36:56 UTC 2026
+CongRouterBiNgat firing
+Mon Dec 14 04:36:59 UTC 2026
+CongRouterBiNgat firing
+Mon Dec 14 04:37:02 UTC 2026
+CongRouterBiNgat inactive
+PING 10.10.2.10 (10.10.2.10): 56 data bytes
+64 bytes from 10.10.2.10: seq=0 ttl=63 time=49.101 ms
+64 bytes from 10.10.2.10: seq=1 ttl=63 time=0.190 ms
+64 bytes from 10.10.2.10: seq=2 ttl=63 time=0.286 ms
+
+--- 10.10.2.10 ping statistics ---
+3 packets transmitted, 3 packets received, 0% packet loss
+round-trip min/avg/max = 0.190/16.525/49.101 ms
+exit=0 Mon Dec 14 04:37:12 UTC 2026

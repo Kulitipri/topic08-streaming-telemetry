@@ -1,0 +1,68 @@
+Mon Dec 14 04:35:36 UTC 2026
+orb -m topic08-check bash -ec unset DOCKER_HOST; cd ~/labcheck; ./scripts/start.sh
+11:35:36 INFO Containerlab started version=0.83.0
+11:35:36 INFO Parsing & checking topology file=topology.clab.yml
+11:35:36 INFO Creating docker network name=topic08-mgmt IPv4 subnet=172.20.8.0/24 IPv6 subnet="" MTU=0
+11:35:37 INFO Creating lab directory path=/home/khaint/.topic08-lab/clab-topic08
+11:35:37 INFO Creating container name=host-b
+11:35:37 INFO Creating container name=host-a
+11:35:37 INFO Creating container name=srl-netns
+11:35:37 INFO Creating container name=srl
+11:35:38 INFO Created link: host-a:eth1 ▪┄┄▪ srl:e1-1
+11:35:38 INFO Created link: host-b:eth1 ▪┄┄▪ srl:e1-2
+11:35:38 INFO Running postdeploy actions kind=nokia_srlinux node=srl
+11:35:46 INFO Executed command node=host-b command="apk add --no-cache -q iperf3" stdout=""
+11:35:46 INFO Executed command node=host-b command="ip link set eth1 mtu 1500" stdout=""
+11:35:46 INFO Executed command node=host-b command="ip addr add 10.10.2.10/24 dev eth1" stdout=""
+11:35:46 INFO Executed command node=host-b command="ip route add 10.10.1.0/24 via 10.10.2.1 dev eth1" stdout=""
+11:35:46 INFO Executed command node=host-b command="iperf3 -s -D" stdout=""
+11:35:46 INFO Executed command node=host-a command="apk add --no-cache -q iperf3 net-snmp-tools" stdout=""
+11:35:46 INFO Executed command node=host-a command="ip link set eth1 mtu 1500" stdout=""
+11:35:46 INFO Executed command node=host-a command="ip addr add 10.10.1.10/24 dev eth1" stdout=""
+11:35:46 INFO Executed command node=host-a command="ip route add 10.10.2.0/24 via 10.10.1.1 dev eth1" stdout=""
+11:35:46 INFO Adding host entries path=/etc/hosts
+11:35:46 INFO Adding SSH config for nodes path=/etc/ssh/ssh_config.d/clab-topic08.conf
+╭─────────────────────┬───────────────────────────────────┬─────────┬────────────────╮
+│         Name        │             Kind/Image            │  State  │ IPv4/6 Address │
+├─────────────────────┼───────────────────────────────────┼─────────┼────────────────┤
+│ clab-topic08-host-a │ linux                             │ running │ 172.20.8.21    │
+│                     │ alpine:3.22                       │         │ N/A            │
+├─────────────────────┼───────────────────────────────────┼─────────┼────────────────┤
+│ clab-topic08-host-b │ linux                             │ running │ 172.20.8.22    │
+│                     │ alpine:3.22                       │         │ N/A            │
+├─────────────────────┼───────────────────────────────────┼─────────┼────────────────┤
+│ clab-topic08-srl    │ nokia_srlinux                     │ running │ 172.20.8.11    │
+│                     │ ghcr.io/nokia/srlinux:25.10.5-111 │         │ N/A            │
+╰─────────────────────┴───────────────────────────────────┴─────────┴────────────────╯
+Chờ đường A -> B thông...
+ Container topic08-snmp-exporter-1 Creating 
+ Volume topic08_grafana-data Creating 
+ Container topic08-gnmic-1 Creating 
+ Volume topic08_prometheus-data Creating 
+ Volume topic08_grafana-data Created 
+ Container topic08-grafana-1 Creating 
+ Volume topic08_prometheus-data Created 
+ Container topic08-prometheus-1 Creating 
+ Container topic08-gnmic-1 Created 
+ Container topic08-prometheus-1 Created 
+ Container topic08-snmp-exporter-1 Created 
+ Container topic08-grafana-1 Created 
+ Container topic08-snmp-exporter-1 Starting 
+ Container topic08-gnmic-1 Starting 
+ Container topic08-grafana-1 Starting 
+ Container topic08-prometheus-1 Starting 
+ Container topic08-snmp-exporter-1 Started 
+ Container topic08-gnmic-1 Started 
+ Container topic08-grafana-1 Started 
+ Container topic08-prometheus-1 Started 
+Checking /etc/prometheus/prometheus.yml
+  SUCCESS: 1 rule files found
+ SUCCESS: /etc/prometheus/prometheus.yml is valid prometheus config file syntax
+
+Checking /etc/prometheus/alerts.yml
+  SUCCESS: 2 rules found
+
+ Container topic08-prometheus-1 Killing 
+ Container topic08-prometheus-1 Killed 
+Grafana: http://localhost:3000   Prometheus: http://localhost:9090
+exit=0 Mon Dec 14 04:36:06 UTC 2026

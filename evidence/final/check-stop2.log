@@ -1,0 +1,32 @@
+Mon Dec 14 04:37:15 UTC 2026
+orb -m topic08-check bash -ec unset DOCKER_HOST; cd ~/labcheck; ./scripts/stop.sh; docker ps; docker volume ls
+ Container topic08-snmp-exporter-1 Stopping 
+ Container topic08-grafana-1 Stopping 
+ Container topic08-gnmic-1 Stopping 
+ Container topic08-prometheus-1 Stopping 
+ Container topic08-snmp-exporter-1 Stopped 
+ Container topic08-snmp-exporter-1 Removing 
+ Container topic08-snmp-exporter-1 Removed 
+ Container topic08-grafana-1 Stopped 
+ Container topic08-grafana-1 Removing 
+ Container topic08-grafana-1 Removed 
+ Container topic08-prometheus-1 Stopped 
+ Container topic08-prometheus-1 Removing 
+ Container topic08-prometheus-1 Removed 
+ Container topic08-gnmic-1 Stopped 
+ Container topic08-gnmic-1 Removing 
+ Container topic08-gnmic-1 Removed 
+11:37:15 INFO Parsing & checking topology file=topology.clab.yml
+11:37:15 INFO Parsing & checking topology file=topology.clab.yml
+11:37:15 INFO Destroying lab name=topic08
+11:37:15 INFO Removed container name=clab-topic08-srl
+11:37:16 INFO Removed container name=clab-topic08-srl-netns
+11:37:16 INFO Removed container name=clab-topic08-host-b
+11:37:16 INFO Removed container name=clab-topic08-host-a
+11:37:16 INFO Removing host entries path=/etc/hosts
+11:37:16 INFO Removing SSH config path=/etc/ssh/ssh_config.d/clab-topic08.conf
+CONTAINER ID   IMAGE     COMMAND   CREATED   STATUS    PORTS     NAMES
+DRIVER    VOLUME NAME
+local     topic08_grafana-data
+local     topic08_prometheus-data
+exit=0 Mon Dec 14 04:37:16 UTC 2026

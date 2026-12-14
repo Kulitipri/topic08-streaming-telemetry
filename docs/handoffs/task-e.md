@@ -1,4 +1,11 @@
 # Task E · Đóng gói và bàn giao
+
+## Cập nhật bàn giao ngày 14/12/2026
+
+Đã thử trên VM Ubuntu mới cùng Mac với bộ công cụ và image cục bộ. Setup, start, collect, stop, start và stop đều exit 0. Chưa kiểm trình cài tự tải từ Internet hoặc máy thứ hai. GitHub gần nhất khi kiểm là 5b09b28. Bản nộp xác định theo SHA sau khi chủ repo duyệt commit. Không dùng bundle cũ làm bản nộp. Xem [hồ sơ cuối](final.md) và [ảnh, log](../../evidence/final/README.md).
+
+## Hồ sơ giai đoạn trước
+
 Cập nhật 13/12/2026 sau lần chạy bản tích hợp trên VM topic08 · Đề xuất PASS WITH LIMITATIONS. Trạng thái cuối do thành viên nghiệm thu quyết định.
 
 ## 1. Mục tiêu
@@ -38,3 +45,7 @@ Hai thành viên duyệt hồ sơ, tự viết báo cáo và xác nhận nơi n�
 
 ## 12. Kết luận
 PASS WITH LIMITATIONS — Chưa thử trên máy thứ hai. Bản Git đã push ngày 13/12 kết thúc ở `1cd5e1a`. Gói offline trong delivery/ hiện chỉ tới `5a42412` ngày 12/12.
+
+## Kết luận cập nhật ngày 14/12
+
+Các mã Git và giới hạn ở mục 12 phản ánh hồ sơ ngày 13/12. [Bản bàn giao](final.md) ghi trạng thái mới. Trên VM riêng cùng Mac, hai lần dừng đều giữ volume và lần khởi động xen giữa đã qua kiểm tra sẵn sàng. [Nhật ký](../../evidence/final/README.md) phân biệt lỗi chuẩn bị và kết quả sáu script. Quét lịch sử không phát hiện mật khẩu đang dùng. Cần giữ riêng .env và không phát hành bundle cũ.

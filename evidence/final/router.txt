@@ -1,0 +1,4 @@
+Interface: ethernet-1/1
+  IPv4 addr    : 10.10.1.1/24 (static, preferred, primary)
+Interface: ethernet-1/2
+  IPv4 addr    : 10.10.2.1/24 (static, preferred, primary)

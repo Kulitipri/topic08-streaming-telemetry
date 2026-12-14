@@ -1,0 +1,4 @@
+Mon Dec 14 04:36:06 UTC 2026
+orb -m topic08-check bash -ec unset DOCKER_HOST; cd ~/labcheck; ./scripts/collect.sh
+/home/khaint/labcheck/evidence/run-20261214T043606Z-wSz8j6
+exit=0 Mon Dec 14 04:36:29 UTC 2026

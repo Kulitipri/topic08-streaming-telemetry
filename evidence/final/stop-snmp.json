@@ -1,0 +1,68 @@
+{
+  "status": "success",
+  "data": {
+    "resultType": "vector",
+    "result": [
+      {
+        "metric": {
+          "__name__": "ifHCInOctets",
+          "ifAlias": "Phia host-a",
+          "ifDescr": "ethernet-1/1, \"Phia host-a\"",
+          "ifIndex": "16382",
+          "ifName": "ethernet-1/1",
+          "instance": "172.20.8.11",
+          "job": "snmp"
+        },
+        "value": [
+          1797222965.575,
+          "161282899"
+        ]
+      },
+      {
+        "metric": {
+          "__name__": "ifHCInOctets",
+          "ifAlias": "Phia host-b",
+          "ifDescr": "ethernet-1/2, \"Phia host-b\"",
+          "ifIndex": "49150",
+          "ifName": "ethernet-1/2",
+          "instance": "172.20.8.11",
+          "job": "snmp"
+        },
+        "value": [
+          1797222965.575,
+          "161407665"
+        ]
+      },
+      {
+        "metric": {
+          "__name__": "ifHCOutOctets",
+          "ifAlias": "Phia host-a",
+          "ifDescr": "ethernet-1/1, \"Phia host-a\"",
+          "ifIndex": "16382",
+          "ifName": "ethernet-1/1",
+          "instance": "172.20.8.11",
+          "job": "snmp"
+        },
+        "value": [
+          1797222965.575,
+          "162111899"
+        ]
+      },
+      {
+        "metric": {
+          "__name__": "ifHCOutOctets",
+          "ifAlias": "Phia host-b",
+          "ifDescr": "ethernet-1/2, \"Phia host-b\"",
+          "ifIndex": "49150",
+          "ifName": "ethernet-1/2",
+          "instance": "172.20.8.11",
+          "job": "snmp"
+        },
+        "value": [
+          1797222965.575,
+          "161979573"
+        ]
+      }
+    ]
+  }
+}

@@ -1,0 +1,15 @@
+Mon Dec 14 04:39:05 UTC 2026
+bash /tmp/t08f/audit
+5b09b2865061e39338cab60e57612709416cf282
+.env
+.env.local
+clab-test/key.pem
+private.key
+.env.example
+8.30.1
+11:39AM INF 11 commits scanned.
+11:39AM INF scanned ~1053506 bytes (1.05 MB) in 94.9ms
+11:39AM INF no leaks found
+Git objects checked: 248
+No current .env passwords or PEM private key headers matched. Working files: 238
+exit=0 Mon Dec 14 04:39:08 UTC 2026

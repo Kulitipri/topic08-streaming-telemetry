@@ -1,0 +1,7 @@
+Mon Dec 14 04:35:36 UTC 2026
+orb -m topic08-check bash -ec unset DOCKER_HOST; cd ~/labcheck; ./scripts/setup.sh
+Docker version 27.5.1, build 9f9e405
+Docker Compose version v5.8.1
+    version: 0.83.0
+Sẵn sàng. Chạy tiếp: scripts/start.sh
+exit=0 Mon Dec 14 04:35:36 UTC 2026

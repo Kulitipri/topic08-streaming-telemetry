@@ -1,5 +1,6 @@
 """Chuẩn bị thông tin đăng nhập cục bộ và cấu hình hai đầu của phiên giám sát."""
 import fcntl
+import hashlib
 import json
 import os
 import re
@@ -31,8 +32,11 @@ def init_env():
             data = re.sub(pattern, line, data) if match else data.rstrip("\n") + "\n" + line + "\n"
 
         # Chỉ quản lý admin khi chuyển từ cấu hình mẫu của repo.
-        if (re.search(r"(?m)^SRL_USERNAME=admin$", data)
-                and re.search(r"(?m)^SRL_PASSWORD=(?:NokiaSrl1!)?$", data)):
+        # Nhận diện giá trị mẫu công khai của image cũ mà không ghi lại mật khẩu.
+        legacy_digest = "098d659361a5c98b61e12973ea3bb966a8b0920f2fcf9d7a5e2459cd83505ef9"
+        password = re.search(r"(?m)^SRL_PASSWORD=(.*)$", data)
+        if (re.search(r"(?m)^SRL_USERNAME=admin$", data) and password
+                and (not password[1] or hashlib.sha256(password[1].encode()).hexdigest() == legacy_digest)):
             fill("SRL_PASSWORD", "Aa9-" + secrets.token_hex(20), replace_default=True)
             fill("TOPIC08_MANAGE_ADMIN", "1")
         for key in ("GRAFANA_ADMIN_PASSWORD", "SNMP_AUTH_PASSWORD", "SNMP_PRIV_PASSWORD"):

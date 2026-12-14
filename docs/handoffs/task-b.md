@@ -1,4 +1,11 @@
 # Task B · Telemetry pipeline
+
+## Cập nhật bàn giao ngày 14/12/2026
+
+Hai target UP, /metrics và Grafana có đủ mười chuỗi của hai cổng. SNMPv3 dùng authPriv. Grafana trả HTTP 401 khi chưa đăng nhập và datasource trả OK khi đã xác thực. Xem [hồ sơ cuối](final.md) và [ảnh, log](../../evidence/final/README.md).
+
+## Hồ sơ giai đoạn trước
+
 Cập nhật 13/12/2026 sau lần chạy bản tích hợp trên VM topic08 · Đề xuất PASS. Trạng thái cuối do thành viên nghiệm thu quyết định.
 
 ## 1. Mục tiêu
